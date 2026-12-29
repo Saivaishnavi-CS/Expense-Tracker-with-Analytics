@@ -1,0 +1,63 @@
+1)system requirement
+FR-01
+Session Gate
+Display a login form and allow progression when non-empty email and password fields are submitted.
+FR-02
+Income Setup
+Accept a positive monthly salary and persist it locally; when the API is available, also store it in SQLite.
+FR-03
+Expense Entry
+Capture description, amount, category and date, validate them and save the transaction.
+FR-04
+Transaction Ledger
+List saved transactions with category, date, formatted amount and a delete action.
+FR-05
+Expense Deletion
+Delete a transaction from the server when available and update browser state.
+FR-06
+Monthly Analytics
+Sum expenses whose dates belong to the current month and compute retained capital as income minus monthly expenses.
+FR-07
+Category Analytics
+Aggregate current-month expenses by category and pass the totals to the charting layer.
+FR-08
+Persistence
+Use SQLite through Flask APIs and retain a browser-local fallback using localStorage/sessionStorage.
+FR-09
+Health Check
+Expose an API health route that returns an OK status and database filename.
+FR-10
+Logout
+Clear the current session state and local salary/expense state, then return to the login screen
+2)Non-Functional Requirements
+• Usability: input labels, status messages and a single-page tracker/analytics workspace should keep common tasks understandable.
+• Responsiveness: CSS media queries reduce the two-column desktop workspace to a single column on narrower displays.
+• Data integrity: server-side validation uses required fields, a positive amount constraint and date-format checking.
+• Maintainability: backend, markup, script and styling are stored in separate files.
+• Performance: the current design operates on a local SQLite dataset and performs lightweight aggregations suitable for a small personal ledger.
+• Security baseline: user-entered ledger text is HTML-escaped before insertion into the table; however, authentication is intentionally lightweight and should not be treated as production-grade identity management
+3)Software Requirements Software / Component Requirement / Role
+Python
+Python 3.10+ as specified in the supplied README.
+Flask
+Flask 3.x web framework used by app.py; requirements file pins a compatible range below version 4.0.
+SQLite
+Embedded relational database stored in expenses.db and accessed through Python sqlite3.
+HTML5
+Defines the login, income, tracker, ledger and analytics interfaces.
+CSS3
+Provides the responsive dark-theme interface, forms, cards, tables and layout rules.
+JavaScript
+Implements session routing, form validation, API calls, browser fallback persistence and analytics calculations.
+Chart.js 4.4.7
+Loaded from the jsDelivr CDN for doughnut and bar chart visualizations.
+Web Browser
+Chrome or another modern browser capable of running current HTML/CSS/JavaScript and browser storage APIs.
+4)Hardware Requirements Hardware Requirement
+Computer / Laptop
+A standard student development computer capable of running Python and a modern browser.
+Display
+A display suitable for viewing the dashboard and transaction ledger; the responsive CSS also supports smaller screens.
+Input Devices
+Keyboard and pointing device for entering credentials, income and transactions.
+Expense Tracker
