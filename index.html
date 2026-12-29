@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal expense tracking and analytics dashboard">
+    <title>Expense Analytics Engine</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-scaffold">
+
+        <!-- LOGIN -->
+        <section id="screen-login" class="screen-view active">
+            <div class="auth-card">
+                <div class="icon-header">🔐</div>
+                <h2>Secure Portal Access</h2>
+                <p>Initialize your personal financial analytics workspace.</p>
+
+                <form id="login-form" novalidate>
+                    <div class="form-group">
+                        <label for="login-email">User ID / Email</label>
+                        <input type="email" id="login-email" value="user@domain.in" autocomplete="username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-pass">Password</label>
+                        <input type="password" id="login-pass" value="123456" autocomplete="current-password" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Initialize System Login</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- INCOME -->
+        <section id="screen-income" class="screen-view">
+            <div class="central-card">
+                <div class="icon-header">💼</div>
+                <h2>Set Base Monthly Income</h2>
+                <p>Enter your baseline monthly net income for budget calculations.</p>
+
+                <form id="income-form">
+                    <div class="form-group">
+                        <label for="salary-input">Monthly Disposable Salary (₹ INR)</label>
+                        <input type="number" id="salary-input" placeholder="e.g., 60000" min="1" step="0.01" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Save Income & Proceed</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- TRACKER -->
+        <section id="screen-tracker" class="screen-view">
+            <div class="workspace-layout">
+
+                <div class="panel card-input">
+                    <div class="panel-header">
+                        <h3>Log Transaction Entry</h3>
+                        <p>Add an expense and update the analytics instantly.</p>
+                    </div>
+
+                    <form id="expense-form">
+                        <div class="form-group">
+                            <label for="exp-title">Outflow Description</label>
+                            <input type="text" id="exp-title" placeholder="e.g., Food Delivery" maxlength="120" required>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="exp-amount">Value Spent (₹ INR)</label>
+                                <input type="number" id="exp-amount" placeholder="0.00" step="0.01" min="0.01" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="exp-category">Category</label>
+                                <select id="exp-category" required>
+                                    <option value="" disabled selected>Choose Category...</option>
+                                    <option value="Food Operations">Food Operations</option>
+                                    <option value="Utilities & Rent">Utilities & Rent</option>
+                                    <option value="Travel & Petrol">Travel & Petrol</option>
+                                    <option value="Investments & SIP">Investments & SIP</option>
+                                    <option value="Other Contingencies">Other Contingencies</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exp-date">Settlement Date</label>
+                            <input type="date" id="exp-date" required>
+                        </div>
+
+                        <div id="expense-status" class="status-message" role="status" aria-live="polite"></div>
+
+                        <button type="submit" class="btn-success">Commit Outflow Entry</button>
+                    </form>
+
+                    <div class="ledger-wrapper">
+                        <h3>Transaction Logs Ledger</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Description</th>
+                                        <th>Category</th>
+                                        <th>Date</th>
+                                        <th class="text-right">Value (₹)</th>
+                                        <th class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ledger-body-target"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel card-analytics">
+                    <div class="panel-header">
+                        <h3>Outflow Matrix Analytics</h3>
+                        <p>Live budget health and expense-category analysis.</p>
+                    </div>
+
+                    <div class="metrics-row">
+                        <div class="metric-strip text-success">
+                            <span class="lbl">Monthly Income</span>
+                            <div class="val">₹<span id="out-salary">0.00</span></div>
+                        </div>
+
+                        <div class="metric-strip text-danger">
+                            <span class="lbl">This Month Expenses</span>
+                            <div class="val">₹<span id="out-wasted">0.00</span></div>
+                        </div>
+
+                        <div class="metric-strip text-primary" id="retained-metric">
+                            <span class="lbl">Net Retained Capital</span>
+                            <div class="val">₹<span id="out-retained">0.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="charts-container">
+                        <div class="chart-box">
+                            <h4>Category Distribution</h4>
+                            <div class="canvas-wrapper">
+                                <canvas id="chart-doughnut"></canvas>
+                                <div id="doughnut-empty" class="chart-empty">No expenses recorded yet.</div>
+                            </div>
+                        </div>
+
+                        <div class="chart-box">
+                            <h4>Income vs Monthly Expense</h4>
+                            <div class="canvas-wrapper">
+                                <canvas id="chart-bar"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-footer">
+                        <button class="btn-danger-outline" id="logout-btn" type="button">Securely Log Out</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
